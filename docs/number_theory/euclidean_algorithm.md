@@ -16,11 +16,21 @@ $$ \gcd(a,0)=a $$
 
 By convention, $\gcd(0,0)=0$.
 
+
 ## Example
 
-$$ \begin{aligned} 48 &= 2\cdot18+12 \ 18 &= 1\cdot12+6 \ 12 &= 2\cdot6+0 \end{aligned} $$
+$$
+\begin{aligned}
+48 &= 2 \cdot 18 + 12 \\
+18 &= 1 \cdot 12 + 6 \\
+12 &= 2 \cdot 6 + 0
+\end{aligned}
+$$
 
-$$ \boxed{\gcd(48,18)=6} $$
+$$
+\boxed{\gcd(48,18)=6}
+$$
+
 
 ## Complexity
 
