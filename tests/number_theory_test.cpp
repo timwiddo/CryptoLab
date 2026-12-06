@@ -38,3 +38,27 @@ int main() {
 
 
 // endregion
+
+// region Extended Euclidian Algorithm Tests
+
+void check_extended_gcd(int a, int b, int expected_gcd) {
+    const BezoutResult result = extended_gcd(a, b);
+
+    assert(result.gcd == expected_gcd);
+    assert(a * result.x + b * result.y == result.gcd);
+}
+
+void test_extended_gcd() {
+    check_extended_gcd(48, 18, 6);   // Standard
+    check_extended_gcd(99, 78, 3);   // Multiple recursion
+    check_extended_gcd(26, 7, 1);    // Coprime
+    check_extended_gcd(7, 26, 1);    // Reversed input order
+    check_extended_gcd(42, 42, 42);  // Identical
+    check_extended_gcd(100, 25, 25); // Exact divisibility
+    check_extended_gcd(42, 0, 42);   // Base case
+    check_extended_gcd(0, 42, 42);   // First input 0
+    check_extended_gcd(0, 0, 0);     // Both inputs 0
+    check_extended_gcd(17, 3120, 1); // RSA example
+}
+
+// endregion
