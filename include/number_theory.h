@@ -10,3 +10,11 @@
 #pragma once
 
 int gcd(int a, int b);
+
+struct BezoutResult {
+    int gcd;
+    int x;
+    int y;
+};
+
+BezoutResult extended_gcd(int a, int b);
