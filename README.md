@@ -17,6 +17,15 @@ A personal C++ project exploring the mathematical foundations of cryptography th
 
 C++20 · CMake
 
+
+## Mathematical Documentation
+
+### Number Theory
+
+- [Euclidean Algorithm](docs/number_theory/euclidean_algorithm.md)
+- [Extended Euclidean Algorithm](docs/number_theory/extended_euclidean.md)
+
+
 ---
 
 Work in progress. For educational purposes only, not intended for production use.
