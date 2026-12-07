@@ -5,6 +5,7 @@
 #include <cassert>
 #include <iostream>
 #include "number_theory.h"
+#include <optional>
 
 // region Euclidean Algorithm Tests
 
@@ -28,12 +29,6 @@ void test_gcd() {
     assert(gcd(48,18) == gcd(18,48));
 
     std::cout << "Testing started...\n";
-}
-
-int main() {
-    test_gcd();
-    std::cout << "All tests passed!\n" << std::endl;
-    return 0;
 }
 
 
@@ -62,3 +57,42 @@ void test_extended_gcd() {
 }
 
 // endregion
+
+// region Modular Inverse Tests
+
+void test_modular_inverse() {
+    // Valid inputs
+    assert(modular_inverse(17, 3120) == 2753);
+    assert(modular_inverse(3, 7) == 5);
+    assert(modular_inverse(3, 11) == 4);
+    assert(modular_inverse(7, 26) == 15);
+    assert(modular_inverse(1, 7) == 1);
+    assert(modular_inverse(10, 7) == 5);
+
+    // Non-invertible ints
+    assert(!modular_inverse(6, 9).has_value());
+    assert(!modular_inverse(0, 7).has_value());
+    assert(!modular_inverse(7, 7).has_value());
+
+    // Invalid inputs
+    assert(!modular_inverse(5, 0).has_value());
+    assert(!modular_inverse(5, 1).has_value());
+    assert(!modular_inverse(5, -7).has_value());
+    assert(!modular_inverse(-3, 7).has_value());
+}
+
+// endregion
+
+// region Main Function
+int main() {
+    std::cout << "Testing started...\n";
+
+    test_gcd();
+    test_extended_gcd();
+    test_modular_inverse();
+
+    std::cout << "All tests passed!\n";
+
+    return 0;
+}
+//endregion Main Function

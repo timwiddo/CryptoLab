@@ -2,6 +2,7 @@
 // Created by Tim on 05/12/2026.
 //
 #include "../include/number_theory.h"
+#include <optional>
 
 
 // region Euclidian Algorithm
@@ -58,6 +59,25 @@ BezoutResult extended_gcd(int a, int b) {
     const int y = next.x - q * next.y;
 
     return {next.gcd, x, y};
+}
+
+// endregion
+
+// region Modular Inverse
+
+std::optional<int> modular_inverse(int a, int m) {
+    const BezoutResult result = extended_gcd(a, m);
+    if (a < 0 || m <= 1) {
+        return std::nullopt;      // No Inverse exists
+    }
+    if (result.gcd != 1) {
+        return std::nullopt;      // No Inverse exists
+    }
+    int inverse = result.x % m;
+    if (inverse <0) {
+        inverse += m;               // Normalize Inverse
+    }
+    return inverse;
 }
 
 // endregion
